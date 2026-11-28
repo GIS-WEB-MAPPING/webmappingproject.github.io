@@ -192,3 +192,154 @@
     map.invalidateSize();
     updateSlider(50);
   });
+
+  window.addEventListener("resize", function() {
+    map.invalidateSize();
+    updateSlider(
+        document.querySelector("#mapSwipe").value
+    );
+  });
+
+    const trafficURL =
+      "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/ArcGIS/rest/services/TxDOT_AADT/FeatureServer/0";
+    let selectedBucees = null;
+    let selectedMarker = null;
+
+    const trafficResultsLayer = L.geoJSON(null, {
+        style: function(feature) {
+            return {
+                color: "#e67e22",
+                weight: 4,
+                opacity: 0.9
+            };
+        },
+        onEachFeature: function(feature, layer) {
+            const properties = feature.properties || {};
+            const traffic = Number(properties.AADT_CUR);
+            layer.bindPopup(`
+                <b>Traffic Analysis</b><br>
+                Road: ${properties.RTE_NM || "Unknown"}<br>
+                Average Daily Traffic:
+                ${Number.isFinite(traffic)
+                    ? traffic.toLocaleString()
+                    : "Unavailable"}
+                vehicles/day<br>
+                Data Year: ${properties.EXT_DATE || "Unknown"}
+            `);
+        }
+    }).addTo(map);
+
+    currentLayer.on("click", function(e) {
+        selectedBucees = e.latlng;
+        if (selectedMarker) {
+            map.removeLayer(selectedMarker);
+        }
+        selectedMarker = L.circleMarker(e.latlng, {
+            radius: 12,
+            color: "#000000",
+            weight: 2,
+            fillColor: "#ffff00",
+            fillOpacity: 0.8
+        }).addTo(map);
+        document.getElementById("printResults").innerHTML =
+            "Location selected!<br>" +
+            "Choose your traffic criteria and click Do Query.";
+    });
+
+
+    const attributeName = document.getElementById("attSelect");
+    const expressionSign = document.getElementById("signSelect");
+    const value = document.getElementById("valSelect");
+    const radius = document.getElementById("radiusSelect");
+    const resultsText = document.getElementById("printResults");
+
+    async function doQuery() {
+        trafficResultsLayer.clearLayers();
+        if (!selectedBucees) {
+            resultsText.textContent =
+                "Please select a Buc-ee's location first.";
+            return;
+        }
+        const field = attributeName.value;
+        const operator = expressionSign.value;
+        const trafficValue = Number(value.value);
+        const radiusMeters = Number(radius.value);
+        if (
+            field !== "AADT_CUR" ||
+            ![">", "<", "="].includes(operator) ||
+            !Number.isFinite(trafficValue)
+        ) {
+            resultsText.textContent = "Invalid query parameters.";
+            return;
+        }
+        const params = new URLSearchParams({
+            where: `${field} ${operator} ${trafficValue}`,
+            geometry: JSON.stringify({
+                x: selectedBucees.lng,
+                y: selectedBucees.lat
+            }),
+            geometryType: "esriGeometryPoint",
+            inSR: "4326",
+            spatialRel: "esriSpatialRelIntersects",
+            distance: String(radiusMeters),
+            units: "esriSRUnit_Meter",
+            outFields: "OBJECTID,RTE_NM,AADT_CUR,EXT_DATE",
+            returnGeometry: "true",
+            outSR: "4326",
+            f: "geojson"
+        });
+        const queryURL =
+            trafficURL + "/query?" + params.toString();
+        resultsText.textContent =
+            "Searching TxDOT traffic data...";
+        try {
+            const response = await fetch(queryURL);
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP error: " + response.status
+                );
+            }
+            const data = await response.json();
+            getResults(data);
+        } catch (error) {
+            promiseRejected(error);
+        }
+    }
+
+    function getResults(response) {
+        if (response.error) {
+            throw new Error(
+                response.error.message
+            );
+        }
+        const features = response.features || [];
+        trafficResultsLayer.clearLayers();
+        if (features.length === 0) {
+            resultsText.textContent =
+                "No traffic segments found. Try increasing the search radius or lowering the traffic threshold.";
+            return;
+        }
+        trafficResultsLayer.addData(response);
+        const count = features.length;
+        const bounds = trafficResultsLayer.getBounds();
+        if (bounds.isValid()) {
+            map.fitBounds(bounds, {
+                padding: [40, 40],
+                maxZoom: 14
+            });
+        }
+        resultsText.innerHTML =
+            "<b>" + count + " results found!</b><br>" +
+            "Traffic threshold: " +
+            Number(value.value).toLocaleString() +
+            " vehicles/day.";
+    }
+
+    function promiseRejected(error) {
+        console.error("Traffic query failed:", error);
+        resultsText.textContent =
+            "Query failed: " + error.message;
+    }
+
+    document.getElementById("doBtn")
+        .addEventListener("click", doQuery);
