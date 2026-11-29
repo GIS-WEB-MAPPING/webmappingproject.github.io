@@ -25,10 +25,11 @@ html, body {
 
 /* Map occupies all remaining space */
 #map {
-  flex: 1;
-  height: 100%;
-  min-width: 0;
-  position: relative;
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
 }
 
 /* Top header */
@@ -119,6 +120,7 @@ html, body {
     width: 100%;
     display: flex;
     overflow: hidden;
+    min-height: 0;
 }
 
 /* Left navigation sidebar */
@@ -163,9 +165,135 @@ html, body {
   text-decoration: underline;
 }
 
-.map-slider {
-  background: white;
-  padding:12px;
-  border-radius:8px;
-  width:200px;
+.leaflet-sbs-range {
+    cursor: ew-resize;
+}
+
+.swipe-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: white;
+    z-index: 1000;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.swipe-control {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    width: 220px;
+}
+
+.swipe-control label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.swipe-control input {
+    width: 100%;
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.info.legend {
+    font-size: 12px;
+}
+
+.leaflet-pane {
+    position: absolute;
+}
+
+#dashboard {
+    display: flex;
+    flex-direction: row;
+    height: calc(100% - 82px);
+    width: 100%;
+    overflow: hidden;
+    min-height: 0;
+}
+
+#sidebar {
+    width: 200px;
+    min-width: 200px;
+    flex-shrink: 0;
+    height: 100%;
+    overflow-y: auto;
+    background-color: var(--maroon);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+#sidebar > a {
+    flex-shrink: 0;
+}
+
+#trafficOptions {
+    padding: 12px;
+    color: var(--gold);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+#trafficOptions h2 {
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#trafficOptions label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#trafficOptions select {
+    width: 100%;
+    padding: 7px;
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    background: white;
+    color: #333;
+    font-size: 12px;
+}
+
+#trafficOptions button {
+    width: 100%;
+    padding: 9px;
+    margin-top: 16px;
+    background-color: var(--gold);
+    color: var(--maroon);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#trafficOptions button:hover {
+    background-color: #d0b979;
+}
+
+#printResults {
+    color: white;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#map {
+    flex: 1;
+    width: 0;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
 }
