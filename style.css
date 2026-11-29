@@ -1,3 +1,4 @@
+/* Remove default browser spacing */
 * {
     box-sizing: border-box;
 }
@@ -22,6 +23,7 @@ html, body {
   --background: #f0dfd1;
 }
 
+/* Map occupies all remaining space */
 #map {
   flex: 1;
   height: 100%;
@@ -29,6 +31,7 @@ html, body {
   position: relative;
 }
 
+/* Top header */
 #header {
   height: 82px;
   background-color: var(--maroon);
@@ -110,6 +113,7 @@ html, body {
     display: block;
 }
 
+/* Main dashboard layout */
 #dashboard {
     height: calc(100% - 82px);
     width: 100%;
@@ -117,6 +121,7 @@ html, body {
     overflow: hidden;
 }
 
+/* Left navigation sidebar */
 #sidebar {
     width: 200px;
     flex-shrink: 0;
@@ -142,6 +147,7 @@ html, body {
     line-height: 1.3;
 }
 
+/* About Us Page */
 .about-content {
   padding: 30px;
   text-align: center;
