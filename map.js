@@ -343,3 +343,40 @@
 
     document.getElementById("doBtn")
         .addEventListener("click", doQuery);
+
+
+        document.getElementById("doBtn")
+        .addEventListener("click", doQuery);
+
+
+    // user location function
+
+    document.getElementById("allow-location").addEventListener("click", function() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    var latitude = position.coords.latitude;
+                    var longitude = position.coords.longitude;
+
+                    var userMarker = L.marker([latitude, longitude]).addTo(map);
+
+                    userMarker.bindPopup("You are here!").openPopup();
+
+                    map.setView([latitude, longitude], 12);
+
+                    document.getElementById("location-popup").style.display = "none";
+                },
+                function(error) {
+                    alert("Unable to access your location. You can continue without it.");
+                    document.getElementById("location-popup").style.display = "none";
+                }
+            );
+        } else {
+            alert("Geolocation is not supported by your browser.");
+            document.getElementById("location-popup").style.display = "none";
+        }
+    });
+
+    document.getElementById("skip-location").addEventListener("click", function() {
+        document.getElementById("location-popup").style.display = "none";
+    });

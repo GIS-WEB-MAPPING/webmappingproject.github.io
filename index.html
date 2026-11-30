@@ -11,6 +11,7 @@
    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
 </head>
 <body>
+
   <div id="header">
     <h1>Locational and Empirical Analysis of Buc-ees Gas Station Growth over 20 years</h1>
       <!-- About Us page -->
@@ -18,6 +19,17 @@
         <a href="aboutus.html" class="dropbtn">About Us</a>
       </div>
     </div>
+    <!-- location request popup -->
+    <div id="location-popup">
+      <div class="popup-content">
+        <h2>Welcome to our Buc-ee's map!</h2>
+        <p>Would you like to share your current location? Your location will appear
+          as a marker on the map to help you explore nearby Buc-ee's locations.</p>
+        <button id="allow-location">Allow Location</button>
+        <button id="skip-location">Continue Without Location</button>
+      </div>
+    </div>
+
     <div id="dashboard">
       <aside id="sidebar">
         <a href="#information">Information<br>About Buc-ee's</a>

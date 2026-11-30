@@ -367,3 +367,64 @@ html, body {
     min-width: 0;
     min-height: 0;
 }
+
+/* location request pop up background */
+#location-popup {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+/* pop-up window */
+.popup-content {
+  background-color: #f0dfd1;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 30px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  color: var(--maroon);
+}
+
+.popup-content h2 {
+  margin-top: 0;
+}
+
+.popup-content p {
+  line-height: 1.5;
+}
+
+/* pop-up buttons */
+
+.popup-content button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#allow-location {
+  background-color: var(--maroon);
+  color: var(--gold);
+}
+
+#skip-location {
+  background-color: #d6c3b2
+  color: var(--maroon);
+}
+
+.popup-content button:hover {
+  opacity: 0.85;
+}
