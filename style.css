@@ -428,3 +428,38 @@ html, body {
 .popup-content button:hover {
   opacity: 0.85;
 }
+
+.information-content {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+.information-content h2 {
+    color: #003f2d;
+}
+
+.information-content h3 {
+    color: #006747;
+    margin-top: 25px;
+}
+
+.information-content p {
+    font-size: 17px;
+}
+
+.information-content a {
+    color: #006747;
+    text-decoration: none;
+}
+
+.information-content a:hover {
+    text-decoration: underline;
+}
+
+.information-content li {
+    margin-bottom: 12px;
+}
