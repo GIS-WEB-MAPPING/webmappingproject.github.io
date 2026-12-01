@@ -188,6 +188,8 @@
 
   updateSlider(50);
 
+    // traffic code
+
   map.whenReady(function() {
     map.invalidateSize();
     updateSlider(50);
@@ -245,7 +247,6 @@
             "Location selected!<br>" +
             "Choose your traffic criteria and click Do Query.";
     });
-
 
     const attributeName = document.getElementById("attSelect");
     const expressionSign = document.getElementById("signSelect");
