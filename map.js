@@ -163,8 +163,8 @@
                   step="1"
               >
               <div class="slider-labels">
-                  <span>2006</span>
                   <span>Current</span>
+                  <span>2006</span>
               </div>
           `;
           L.DomEvent.disableClickPropagation(container);
